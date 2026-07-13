@@ -1,0 +1,926 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "version": "1.0",
+    "title": "Identity"
+  },
+  "x-samples-languages": [
+    "node",
+    "curl",
+    "ruby",
+    "javascript",
+    "objectivec",
+    "python",
+    "java",
+    "php",
+    "csharp",
+    "swift",
+    "go"
+  ],
+  "paths": {
+    "/auth/access-token": {
+      "post": {
+        "summary": "Generate access token or refresh token",
+        "description": "The first step for any Online gateway interaction is to validate ourselves with the identity service and obtain an access token. This token allows us to execute operations on the gateway APIs with authority, and whilst a single token will expire after 5 minutes, we can use our Service Account API key to generate one at any time. Please pass your API key in the authorization header prefixed with `Basic` and a `space`",
+        "operationId": "generateAccessToken",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/vnd.ni-identity.v1+json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "realmName": {
+                    "type": "string"
+                  },
+                  "authCode": {
+                    "type": "string",
+                    "readOnly": true
+                  },
+                  "userName": {
+                    "type": "string",
+                    "readOnly": true
+                  },
+                  "password": {
+                    "type": "string",
+                    "readOnly": true
+                  },
+                  "clientId": {
+                    "type": "string",
+                    "readOnly": true
+                  },
+                  "clientSecret": {
+                    "type": "string",
+                    "readOnly": true
+                  },
+                  "grantType": {
+                    "type": "string",
+                    "readOnly": true
+                  },
+                  "redirectUri": {
+                    "type": "string",
+                    "readOnly": true
+                  },
+                  "refreshToken": {
+                    "type": "string",
+                    "readOnly": true
+                  },
+                  "basicAuthHash": {
+                    "type": "string",
+                    "readOnly": true
+                  },
+                  "domainUri": {
+                    "type": "string",
+                    "format": "uri",
+                    "readOnly": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/vnd.ni-identity.v1+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "access_token": {
+                      "type": "string",
+                      "readOnly": true
+                    },
+                    "refresh_token": {
+                      "type": "string",
+                      "readOnly": true
+                    },
+                    "expires_in": {
+                      "type": "integer",
+                      "format": "int64",
+                      "readOnly": true
+                    },
+                    "refresh_expires_in": {
+                      "type": "integer",
+                      "format": "int64",
+                      "readOnly": true
+                    },
+                    "token_type": {
+                      "type": "string",
+                      "readOnly": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api-gateway.sandbox.ngenius-payments.com/identity"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "AuthResponse": {
+        "type": "object",
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "readOnly": true
+          },
+          "refresh_token": {
+            "type": "string",
+            "readOnly": true
+          },
+          "expires_in": {
+            "type": "integer",
+            "format": "int64",
+            "readOnly": true
+          },
+          "refresh_expires_in": {
+            "type": "integer",
+            "format": "int64",
+            "readOnly": true
+          },
+          "token_type": {
+            "type": "string",
+            "readOnly": true
+          }
+        }
+      },
+      "AccessTokenRequest": {
+        "type": "object",
+        "properties": {
+          "realmName": {
+            "type": "string"
+          },
+          "authCode": {
+            "type": "string",
+            "readOnly": true
+          },
+          "userName": {
+            "type": "string",
+            "readOnly": true
+          },
+          "password": {
+            "type": "string",
+            "readOnly": true
+          },
+          "clientId": {
+            "type": "string",
+            "readOnly": true
+          },
+          "clientSecret": {
+            "type": "string",
+            "readOnly": true
+          },
+          "grantType": {
+            "type": "string",
+            "readOnly": true
+          },
+          "redirectUri": {
+            "type": "string",
+            "readOnly": true
+          },
+          "refreshToken": {
+            "type": "string",
+            "readOnly": true
+          },
+          "basicAuthHash": {
+            "type": "string",
+            "readOnly": true
+          },
+          "domainUri": {
+            "type": "string",
+            "format": "uri",
+            "readOnly": true
+          }
+        }
+      },
+      "PasswordUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "currentPassword": {
+            "type": "string",
+            "readOnly": true
+          },
+          "newPassword": {
+            "type": "string",
+            "readOnly": true
+          },
+          "confirmNewPassword": {
+            "type": "string",
+            "readOnly": true
+          }
+        }
+      },
+      "Curi": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          }
+        }
+      },
+      "HateoasSupport": {
+        "type": "object",
+        "properties": {
+          "_links": {
+            "type": "object",
+            "readOnly": true,
+            "additionalProperties": {
+              "type": "object"
+            }
+          },
+          "_linkTemplates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "_embedded": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "HateoasSupportListHateoasSupportRoleResponse": {
+        "type": "object",
+        "properties": {
+          "_links": {
+            "type": "object",
+            "readOnly": true,
+            "additionalProperties": {
+              "type": "object"
+            }
+          },
+          "_linkTemplates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "_embedded": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "HateoasSupportRoleResponse": {
+        "type": "object",
+        "properties": {
+          "_links": {
+            "type": "object",
+            "readOnly": true,
+            "additionalProperties": {
+              "type": "object"
+            }
+          },
+          "_linkTemplates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "id": {
+            "type": "string",
+            "readOnly": true
+          },
+          "name": {
+            "type": "string",
+            "readOnly": true
+          },
+          "permissions": {
+            "type": "array",
+            "readOnly": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "_embedded": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "RoleResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "readOnly": true
+          },
+          "name": {
+            "type": "string",
+            "readOnly": true
+          },
+          "permissions": {
+            "type": "array",
+            "readOnly": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "HateoasSupportUserResponse": {
+        "type": "object",
+        "properties": {
+          "_links": {
+            "type": "object",
+            "readOnly": true,
+            "additionalProperties": {
+              "type": "object"
+            }
+          },
+          "_linkTemplates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "id": {
+            "type": "string",
+            "readOnly": true
+          },
+          "firstName": {
+            "type": "string",
+            "readOnly": true
+          },
+          "lastName": {
+            "type": "string",
+            "readOnly": true
+          },
+          "email": {
+            "type": "string",
+            "readOnly": true
+          },
+          "role": {
+            "type": "string",
+            "readOnly": true,
+            "enum": [
+              "PLATFORM_ADMIN",
+              "TENANT_ADMIN",
+              "MERCHANT_ADMIN",
+              "MERCHANT_RISK_MANAGER",
+              "SALES_AGENT",
+              "MERCHANT_SYSTEMS"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "readOnly": true,
+            "enum": [
+              "PENDING",
+              "ACTIVE",
+              "DELETED",
+              "SUSPENDED",
+              "LOCKED"
+            ]
+          },
+          "merchantName": {
+            "type": "string",
+            "readOnly": true
+          },
+          "hierarchyRefs": {
+            "type": "array",
+            "readOnly": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "hierarchyNodes": {
+            "type": "array",
+            "readOnly": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "reference": {
+                  "type": "string",
+                  "readOnly": true
+                },
+                "name": {
+                  "type": "string",
+                  "readOnly": true
+                },
+                "active": {
+                  "type": "boolean",
+                  "readOnly": true
+                },
+                "_type": {
+                  "type": "string",
+                  "readOnly": true
+                }
+              }
+            }
+          },
+          "tenantName": {
+            "type": "string",
+            "readOnly": true
+          },
+          "_embedded": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "NodeResponse": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "readOnly": true
+          },
+          "name": {
+            "type": "string",
+            "readOnly": true
+          },
+          "active": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "_type": {
+            "type": "string",
+            "readOnly": true
+          }
+        }
+      },
+      "UserResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "readOnly": true
+          },
+          "firstName": {
+            "type": "string",
+            "readOnly": true
+          },
+          "lastName": {
+            "type": "string",
+            "readOnly": true
+          },
+          "email": {
+            "type": "string",
+            "readOnly": true
+          },
+          "role": {
+            "type": "string",
+            "readOnly": true,
+            "enum": [
+              "PLATFORM_ADMIN",
+              "TENANT_ADMIN",
+              "MERCHANT_ADMIN",
+              "MERCHANT_RISK_MANAGER",
+              "SALES_AGENT",
+              "MERCHANT_SYSTEMS"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "readOnly": true,
+            "enum": [
+              "PENDING",
+              "ACTIVE",
+              "DELETED",
+              "SUSPENDED",
+              "LOCKED"
+            ]
+          },
+          "merchantName": {
+            "type": "string",
+            "readOnly": true
+          },
+          "hierarchyRefs": {
+            "type": "array",
+            "readOnly": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "hierarchyNodes": {
+            "type": "array",
+            "readOnly": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "reference": {
+                  "type": "string",
+                  "readOnly": true
+                },
+                "name": {
+                  "type": "string",
+                  "readOnly": true
+                },
+                "active": {
+                  "type": "boolean",
+                  "readOnly": true
+                },
+                "_type": {
+                  "type": "string",
+                  "readOnly": true
+                }
+              }
+            }
+          },
+          "tenantName": {
+            "type": "string",
+            "readOnly": true
+          }
+        }
+      },
+      "CreateUserRequest": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "readOnly": true,
+            "enum": [
+              "PLATFORM_ADMIN",
+              "TENANT_ADMIN",
+              "MERCHANT_ADMIN",
+              "MERCHANT_RISK_MANAGER",
+              "SALES_AGENT",
+              "MERCHANT_SYSTEMS"
+            ]
+          },
+          "hierarchyRefs": {
+            "type": "array",
+            "readOnly": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "firstName": {
+            "type": "string",
+            "readOnly": true
+          },
+          "lastName": {
+            "type": "string",
+            "readOnly": true
+          },
+          "email": {
+            "type": "string",
+            "readOnly": true
+          }
+        }
+      },
+      "UpdateUserRequest": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "readOnly": true
+          },
+          "lastName": {
+            "type": "string",
+            "readOnly": true
+          },
+          "role": {
+            "type": "string",
+            "readOnly": true,
+            "enum": [
+              "PLATFORM_ADMIN",
+              "TENANT_ADMIN",
+              "MERCHANT_ADMIN",
+              "MERCHANT_RISK_MANAGER",
+              "SALES_AGENT",
+              "MERCHANT_SYSTEMS"
+            ]
+          },
+          "hierarchyRefs": {
+            "type": "array",
+            "readOnly": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "HateoasSupportListHateoasSupportUserResponse": {
+        "type": "object",
+        "properties": {
+          "_links": {
+            "type": "object",
+            "readOnly": true,
+            "additionalProperties": {
+              "type": "object"
+            }
+          },
+          "_linkTemplates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "_embedded": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "HateoasSupportPermissionResponse": {
+        "type": "object",
+        "properties": {
+          "_links": {
+            "type": "object",
+            "readOnly": true,
+            "additionalProperties": {
+              "type": "object"
+            }
+          },
+          "_linkTemplates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "items": {
+            "type": "array",
+            "readOnly": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "_embedded": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "PermissionObject": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "PermissionResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "readOnly": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "CreateClientRequest": {
+        "type": "object",
+        "properties": {
+          "clientName": {
+            "type": "string",
+            "readOnly": true
+          },
+          "description": {
+            "type": "string",
+            "readOnly": true
+          },
+          "hierarchyRefs": {
+            "type": "array",
+            "readOnly": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "UpdateTenantRequest": {
+        "type": "object",
+        "properties": {
+          "portalUrl": {
+            "type": "string",
+            "readOnly": true
+          }
+        }
+      },
+      "EmailSettings": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "readOnly": true
+          },
+          "port": {
+            "type": "string",
+            "readOnly": true
+          },
+          "fromDisplayName": {
+            "type": "string",
+            "readOnly": true
+          },
+          "from": {
+            "type": "string",
+            "readOnly": true
+          },
+          "replyToDisplayName": {
+            "type": "string",
+            "readOnly": true
+          },
+          "replyTo": {
+            "type": "string",
+            "readOnly": true
+          },
+          "auth": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "user": {
+            "type": "string",
+            "readOnly": true
+          },
+          "password": {
+            "type": "string",
+            "readOnly": true
+          },
+          "ssl": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "starttls": {
+            "type": "boolean",
+            "readOnly": true
+          }
+        }
+      },
+      "TenantRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "readOnly": true
+          },
+          "portalUrl": {
+            "type": "string",
+            "readOnly": true
+          },
+          "emailSettings": {
+            "type": "object",
+            "properties": {
+              "host": {
+                "type": "string",
+                "readOnly": true
+              },
+              "port": {
+                "type": "string",
+                "readOnly": true
+              },
+              "fromDisplayName": {
+                "type": "string",
+                "readOnly": true
+              },
+              "from": {
+                "type": "string",
+                "readOnly": true
+              },
+              "replyToDisplayName": {
+                "type": "string",
+                "readOnly": true
+              },
+              "replyTo": {
+                "type": "string",
+                "readOnly": true
+              },
+              "auth": {
+                "type": "boolean",
+                "readOnly": true
+              },
+              "user": {
+                "type": "string",
+                "readOnly": true
+              },
+              "password": {
+                "type": "string",
+                "readOnly": true
+              },
+              "ssl": {
+                "type": "boolean",
+                "readOnly": true
+              },
+              "starttls": {
+                "type": "boolean",
+                "readOnly": true
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "apis": [
+    {
+      "identifier": "ngenius",
+      "source": "@ngenius/v3.0#1mld74kq6wekpy",
+      "integrity": "sha512-s1usTXNdqjmvMGUnbwFFBUDKTl4bEKi9zPPztn+BKzfUOimkWlgDwwM3X1kFCaVGDm3SNXGiMkIxfk3SCd0tig==",
+      "installerVersion": "6.1.3"
+    }
+  ]
+}
